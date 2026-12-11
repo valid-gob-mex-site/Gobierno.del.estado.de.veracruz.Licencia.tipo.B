@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validación Licencia — Veracruz</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 50%, #e0e0e0 100%);
+  min-height: 100vh;
+  padding: 30px 20px;
+}
+.contenedor-principal {
+  max-width: 850px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+.cabecera {
+  background: linear-gradient(90deg, #8c1538 0%, #a81c44 50%, #8c1538 100%);
+  color: #fff;
+  padding: 30px;
+  text-align: center;
+}
+.cabecera h1 { font-size: 24px; margin-bottom: 5px; }
+.cabecera p { font-size: 14px; opacity: 0.9; }
+.franja-dorado {
+  height: 6px;
+  background: linear-gradient(90deg, #FFD100, #FFE04D, #FFD100);
+}
+.contenido { padding: 35px; }
+.titulo-seccion {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #333;
+}
+.titulo-seccion h2 { font-size: 20px; color: #8c1538; margin-bottom: 8px; }
+.form-group { margin-bottom: 20px; }
+label {
+  display: block;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  text-transform: uppercase;
+  transition: border 0.3s;
+}
+input:focus {
+  outline: none;
+  border-color: #8c1538;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  background: #8c1538;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover { background: #6e102c; }
+#mensaje {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  display: none;
+  text-align: center;
+  font-weight: 500;
+}
+.exito { background: #e6f4ea; color: #007033; display: block !important; }
+.error { background: #fdecea; color: #a12622; display: block !important; }
+.caja-validacion {
+  display: none;
+  background: linear-gradient(90deg, #007033, #00803c);
+  color: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+  margin: 25px 0;
+}
+.caja-validacion .folio { font-size: 24px; font-weight: 800; margin: 8px 0; }
+.botones-vista {
+  display: none;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0;
+}
+.btn-vista {
+  width: auto;
+  padding: 10px 30px;
+  background: #FFD100;
+  color: #000;
+  border: 2px solid #000;
+  font-weight: 700;
+}
+.btn-vista:hover { background: #E6B800; }
+.tarjeta {
+  display: none;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 20px;
+  background: #fff;
+}
+.tarjeta-contenido {
+  min-height: 380px;
+  padding: 25px;
+  position: relative;
+}
+.frente, .reverso { display: none; }
+.activo { display: block; }
+.barra-lateral {
+  position: absolute;
+  top: 0; right: 0;
+  width: 85px;
+  height: 100%;
+  background: linear-gradient(180deg, #FFD100, #E6B800);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 25px;
+  font-weight: 800;
+  font-size: 26px;
+}
+.foto-area {
+  position: absolute;
+  top: 30px; left: 25px;
+  width: 100px; height: 135px;
+  background: linear-gradient(135deg, #e9e9e9, #f9f9f9);
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #777;
+  text-align: center;
+}
+.datos-area {
+  margin-left: 145px;
+  padding-top: 20px;
+  padding-right: 100px;
+}
+.datos-area h3 {
+  font-size: 18px;
+  color: #000;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+.fila {
+  display: flex;
+  padding: 6px 0;
+  font-size: 15px;
+}
+.fila .etiqueta {
+  font-weight: 600;
+  color: #666;
+  min-width: 160px;
+}
+.barra-inferior {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #FFD100, #E6B800);
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  color: #4a2c1a;
+  font-size: 16px;
+}
+.mapa-area {
+  position: absolute;
+  top: 25px; left: 25px;
+  width: 90px; height: 120px;
+  background: #FFD100;
+  opacity: 0.4;
+  border-radius: 4px;
+}
+.folio-sup {
+  position: absolute;
+  top: 20px; right: 110px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #8c1538;
+}
+.datos-reverso {
+  margin-left: 145px;
+  padding-top: 20px;
+}
+.recuadro-autoriza {
+  margin-left: 145px;
+  margin-top: 25px;
+  background: #FFD100;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  max-width: 420px;
+}
+.firma-area {
+  position: absolute;
+  bottom: 55px; left: 25px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mrz-area {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%;
+  background: #FFD100;
+  padding: 10px 25px;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.pie {
+  background: linear-gradient(180deg, #f9f9f9 0%, #f0f0f0 100%);
+  border-top: 3px solid #cccccc;
+  padding: 30px 35px;
+  margin-top: 10px;
+}
+.pie .frase-principal {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #8c1538;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+.pie .frase-secundaria {
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.pie .linea-dorado {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FFD100, transparent);
+  margin: 15px 0;
+}
+.pie .info-gobierno {
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.8;
+}
+.pie .info-gobierno strong { color: #8c1538; }
+.pie .aviso {
+  margin-top: 15px;
+  font-size: 11px;
+  color: #777;
+  text-align: center;
+  line-height: 1.6;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor-principal">
+  <div class="cabecera">
+    <h1>GOBIERNO DEL ESTADO DE VERACRUZ</h1>
+    <p>Secretaría de Seguridad Pública · Dirección General de Transporte Estatal</p>
+  </div>
+  <div class="franja-dorado"></div>
+
+  <div class="contenido">
+    <div class="titulo-seccion">
+      <h2>VALIDACIÓN ELECTRÓNICA DE LICENCIA PARA CONDUCIR</h2>
+      <p>Ingresa el número de folio para verificar la autenticidad del documento</p>
+    </div>
+
+    <div class="form-group">
+      <label for="folio">Número de Folio / Identificador:</label>
+      <input type="text" id="folio" placeholder="UB0082361" maxlength="12">
+    </div>
+    <button onclick="validar()">VALIDAR DOCUMENTO</button>
+    <div id="mensaje"></div>
+
+    <div class="caja-validacion" id="cajaValida">
+      <div>✓ DOCUMENTO VÁLIDO</div>
+      <div class="folio" id="folioMostrado">UB0082361</div>
+      <div id="fechaHora"></div>
+    </div>
+
+    <div class="botones-vista" id="botonesVista">
+      <button class="btn-vista" id="btnFrente" onclick="verFrente()">FRENTE</button>
+      <button class="btn-vista" id="btnReverso" onclick="verReverso()">REVERSO</button>
+    </div>
+
+    <div class="tarjeta" id="tarjeta">
+      <div class="tarjeta-contenido">
+        <!-- FRENTE -->
+        <div class="frente activo" id="vistaFrente">
+          <div class="barra-lateral">TIPO<br>B</div>
+          <div class="foto-area">Foto<br>Titular</div>
+          <div class="datos-area">
+            <h3>PEDRO FELIPE<br>REYES HERNÁNDEZ</h3>
+            <div class="fila"><span class="etiqueta">CURP:</span><span>REHP830829HVZRD04</span></div>
+            <div class="fila"><span class="etiqueta">Fecha de Nacimiento:</span><span>29/08/1983</span></div>
+            <div class="fila"><span class="etiqueta">Fecha de Emisión:</span><span>23/11/2025</span></div>
+            <div class="fila"><span class="etiqueta">Fecha de Expedición:</span><span>23/11/2028</span></div>
+            <div class="fila"><span class="etiqueta">Folio / Identificador:</span><span>UB0082361</span></div>
+          </div>
+          <div style="position:absolute; top:25px; right:105px; font-weight:bold;">30 — VERACRUZ</div>
+          <div class="barra-inferior">LICENCIA PARA CONDUCIR · ESTADO DE VERACRUZ</div>
+        </div>
+
+        <!-- REVERSO -->
+        <div class="reverso" id="vistaReverso">
+          <div class="mapa-area"></div>
+          <div class="folio-sup">UB0082361</div>
+          <div class="datos-reverso">
+            <div class="fila"><span class="etiqueta">Sexo:</span><span>H — Hombre</span></div>
+            <div class="fila"><span class="etiqueta">Grupo Sanguíneo:</span><span>O+</span></div>
+            <div class="fila"><span class="etiqueta">Restricciones:</span><span>Ninguna</span></div>
+            <div class="fila"><span class="etiqueta">Donador de Órganos:</span><span>Sí</span></div>
+            <div class="fila"><span class="etiqueta">Antigüedad:</span><span>23/11/2025</span></div>
+            <div class="fila"><span class="etiqueta">Lugar de Expedición:</span><span>Orizaba, Veracruz</span></div>
+          </div>
+          <div class="recuadro-autoriza">
+            AUTORIZA AL TITULAR A CONDUCIR VEHÍCULOS DE TRANSPORTE DE CARGA Y PARTICULAR
+          </div>
+          <div class="firma-area">
+            Cuauhtémoc Zúñiga Bonilla<br>
+            Secretario de Seguridad Pública
+          </div>
+          <div class="mrz-area">
+            L&lt;UB0082361&lt;REHP830829HVZRD04&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+            REYES&lt;PEDRO&lt;FELIPE&lt;23/11/2028&lt;&lt;
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pie">
+    <div class="frase-principal">¡POR AMOR A VERACRUZ!</div>
+    <div class="frase-secundaria">Gobierno del Estado de Veracruz · 2024 — 2030</div>
+    <div class="linea-dorado"></div>
+    <div class="info-gobierno">
+      <strong>Gobierno de México</strong> · Gobierno del Estado de Veracruz<br>
+      <strong>Secretaría de Seguridad Pública</strong> · Dirección General de Transporte Estatal<br>
+      Palacio de Gobierno, Xalapa, Veracruz · Tel: (228) 123 4567
+    </div>
+    <div class="linea-dorado"></div>
+    <div class="aviso">
+      Esta plataforma es exclusivamente para validación de formato y referencia. No sustituye al documento físico oficial.<br>
+      © 2025 Gobierno del Estado de Veracruz — "Me llena de Orgullo" — Todos los derechos reservados.
+    </div>
+  </div>
+</div>
+
+<script>
+const FOLIO_CORRECTO = "UB0082361";
+
+function fechaHora() {
+  const a = new Date();
+  const f = a.toLocaleDateString('es-MX', { day:'2-digit', month:'long', year:'numeric' });
+  const h = a.toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+  return f + ' — ' + h + ' hrs.';
+}
+
+function verFrente() {
+  document.getElementById('vistaFrente').classList.add('activo');
+  document.getElementById('vistaReverso').classList.remove('activo');
+  document.getElementById('btnFrente').style.background = '#000';
+  document.getElementById('btnFrente').style.color = '#fff';
+  document.getElementById('btnReverso').style.background = '#FFD100';
+  document.getElementById('btnReverso').style.color = '#000';
+}
+
+function verReverso() {
+  document.getElementById('vistaFrente').classList.remove('activo');
+  document.getElementById('vistaReverso').classList.add('activo');
+  document.getElementById('btnReverso').style.background = '#000';
+  document.getElementById('btnReverso').style.color = '#fff';
+  document.getElementById('btnFrente').style.background = '#FFD100';
+  document.getElementById('btnFrente').style.color = '#000';
+}
+
+function validar() {
+  const folio = document.getElementById('folio').value.trim().toUpperCase();
+  const msg = document.getElementById('mensaje');
+  const cajaValida = document.getElementById('cajaValida');
+  const botonesVista = document.getElementById('botonesVista');
+  const tarjeta = document.getElementById('tarjeta');
+
+  if (!folio) {
+    msg.textContent = '⚠️ Escribe un folio';
+    msg.className = 'error';
+    cajaValida.style.display = 'none';
+    botonesVista.style.display = 'none';
+    tarjeta.style.display = 'none';
+    return;
+  }
+
+  if (folio === FOLIO_CORRECTO) {
+    msg.textContent = '✅ Folio validado correctamente';
+    msg.className = 'exito';
+    document.getElementById('folioMostrado').textContent = folio;
+    document.getElementById('fechaHora').textContent = fechaHora();
+    cajaValida.style.display = 'block';
+    botonesVista.style.display = 'flex';
+    tarjeta.style.display = 'block';
+    verFrente();
+  } else {
+    msg.textContent = '❌ Folio no registrado';
+    msg.className = 'error';
+    cajaValida.style.display = 'none';
+    botonesVista.style.display = 'none';
+    tarjeta.style.display = 'none';
+  }
+}
+
+document.getElementById('folio').addEventListener('keypress', e => {
+  if (e.key === 'Enter') validar();
+});
+</script>
+
+</body>
+  </html>
+  
